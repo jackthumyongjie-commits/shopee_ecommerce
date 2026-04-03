@@ -1,0 +1,338 @@
+:root {
+    --admin-bg: #eef3ef;
+    --admin-surface: rgba(255, 255, 255, 0.9);
+    --admin-surface-strong: #ffffff;
+    --admin-ink: #153128;
+    --admin-muted: #60736c;
+    --admin-accent: #0f8f6f;
+    --admin-accent-strong: #0b6f56;
+    --admin-warm: #d97d2a;
+    --admin-border: rgba(15, 143, 111, 0.12);
+    --admin-shadow: 0 16px 40px rgba(9, 45, 36, 0.10);
+    --admin-sidebar: linear-gradient(180deg, #0f1f1b 0%, #132a23 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top right, rgba(15, 143, 111, 0.12), transparent 28%),
+        radial-gradient(circle at left bottom, rgba(13, 110, 253, 0.08), transparent 30%),
+        linear-gradient(180deg, #f7fbf8 0%, #edf4ef 100%);
+    color: var(--admin-ink);
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+.admin-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: var(--admin-sidebar);
+    color: #fff;
+    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+}
+
+.sidebar .brand-block {
+    padding: 1.4rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .brand-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong));
+    box-shadow: 0 12px 28px rgba(15, 143, 111, 0.25);
+    font-size: 1.15rem;
+}
+
+.sidebar .brand-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.sidebar .brand-subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.82rem;
+}
+
+.sidebar .nav {
+    padding: 0.9rem 0.75rem 1rem;
+}
+
+.sidebar a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    padding: 0.86rem 1rem;
+    margin: 0.2rem 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 600;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.sidebar a.text-danger {
+    color: #ff9f9f !important;
+}
+
+.sidebar a.text-danger:hover {
+    background: rgba(255, 99, 132, 0.12);
+}
+
+.admin-main {
+    padding: 1.5rem 1.5rem 2rem;
+}
+
+.admin-page-title {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.admin-subtitle {
+    color: var(--admin-muted);
+    margin-top: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.admin-hero {
+    background: linear-gradient(135deg, rgba(15, 143, 111, 0.96) 0%, rgba(11, 111, 86, 0.96) 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 20px 44px rgba(15, 143, 111, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.admin-hero h1 {
+    margin: 0.75rem 0 0.35rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+}
+
+.admin-hero p {
+    margin: 0;
+    max-width: 60rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.admin-card {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 22px;
+    box-shadow: var(--admin-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.admin-card .card-header,
+.admin-card .card-footer {
+    background: transparent;
+    border-color: rgba(15, 143, 111, 0.10);
+}
+
+.admin-card .card-header {
+    padding: 1rem 1.2rem;
+}
+
+.admin-card .card-body {
+    padding: 1.2rem;
+}
+
+.admin-card .table thead th {
+    color: var(--admin-muted);
+    font-size: 0.83rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-width: 1px;
+}
+
+.admin-card .table tbody td {
+    vertical-align: middle;
+}
+
+.admin-badge-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 143, 111, 0.15);
+    background: #edf8f3;
+    color: var(--admin-accent-strong);
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.admin-btn-primary {
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong));
+    border: 0;
+    box-shadow: 0 12px 24px rgba(15, 143, 111, 0.24);
+}
+
+.admin-btn-primary:hover {
+    filter: brightness(0.98);
+}
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.admin-toolbar .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-metric {
+    min-width: 160px;
+    padding: 0.95rem 1rem;
+    background: var(--admin-surface-strong);
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(9, 45, 36, 0.06);
+}
+
+.admin-metric .label {
+    color: var(--admin-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.admin-metric .value {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 0.2rem;
+}
+
+.admin-login-wrap {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.admin-login-shell {
+    width: min(1020px, 100%);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    border-radius: 28px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(15, 143, 111, 0.12);
+    box-shadow: 0 24px 70px rgba(9, 45, 36, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+.admin-login-visual {
+    padding: 3rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent 30%),
+        linear-gradient(145deg, #0f8f6f 0%, #0b6f56 100%);
+}
+
+.admin-login-card {
+    padding: 3rem 2.4rem;
+}
+
+.admin-login-title {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    margin: 0.8rem 0 0.6rem;
+}
+
+.admin-login-form input {
+    border-radius: 14px;
+    border: 1px solid rgba(19, 49, 40, 0.14);
+    padding: 0.9rem 1rem;
+    background: #fff;
+}
+
+.admin-login-form input:focus {
+    border-color: rgba(15, 143, 111, 0.5);
+    box-shadow: 0 0 0 0.22rem rgba(15, 143, 111, 0.12);
+}
+
+.admin-login-submit {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong));
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 14px 30px rgba(15, 143, 111, 0.24);
+}
+
+.admin-login-submit:hover {
+    filter: brightness(0.98);
+}
+
+.admin-note {
+    color: var(--admin-muted);
+    font-size: 0.92rem;
+}
+
+@media (max-width: 991.98px) {
+    .admin-login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login-visual {
+        padding: 2rem;
+    }
+
+    .sidebar {
+        min-height: auto;
+        position: static;
+    }
+
+    .admin-main {
+        padding: 1rem;
+    }
+}

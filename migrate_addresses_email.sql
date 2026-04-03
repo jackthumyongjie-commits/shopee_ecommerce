@@ -1,0 +1,2 @@
+ALTER TABLE Addresses
+ADD COLUMN Email VARCHAR(255) NULL AFTER PhoneNumber;
